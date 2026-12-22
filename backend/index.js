@@ -18,7 +18,8 @@ const llm = new ChatGroq({
 })
 
 
-while (1) {
+
+while (true) {
     let inp = await readline.question("Enter msg ")
     
     if (inp.toLowerCase() === "exit") {
