@@ -12,7 +12,7 @@ const llm = new ChatGroq({
 
 const getLlmResponse= async (promt) => {
     const response= await llm.invoke(promt)
-    return response
+    return response.content
 }
 
 export default getLlmResponse

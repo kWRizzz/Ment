@@ -1,17 +1,23 @@
 import { Pinecone } from '@pinecone-database/pinecone';
+import{
+    PineconeEmbeddings
+}from '@langchain/pinecone'
+import dotenv from 'dotenv'
+dotenv.config()
 
 
-const pc = new Pinecone(); // reads PINECONE_API_KEY
+const pc = new Pinecone({
+    apiKey:process.env.PINECONE_API_KEY
+}); // reads PINECONE_API_KEY
 
-await pc.indexes.create({
-  name: 'metos',
-  schema: {
-    fields: {
-      chunk_text: { type: 'string', fullTextSearch: { language: 'en' }, embed: {} },
-    },
-  },
-  waitUntilReady: true,
-  suppressConflicts: true,
-});
+export const embeddings= new PineconeEmbeddings({
+    model:"multilingual-es-large"
+})
 
-const index = pc.index({ name: 'quickstart', namespace: '__default__' });
+export const pineconeIndex= pc.Index("metos")
+
+export const namespace= "metos"
+
+export const getVecotorStore=()=>{
+    Pinecone.fromExistingIndex(embeddings,{pineconeIndex,namespace})
+}
